@@ -348,8 +348,15 @@ void VuKitten::DoPaste(BMessage* inMessage)
 *********************************************************************/
 void VuKitten::InitKitten(void)
 {
+	//	Let the desktop (or the compositor) show through behind the kitten.
+	//	B_TRANSPARENT_BACKGROUND lets the parent view draw the background,
+	//	so this view does not fill its area with an opaque view color.
+	SetFlags(Flags() | B_TRANSPARENT_BACKGROUND);
+	SetViewColor(B_TRANSPARENT_COLOR);
+
 	//	Respect the kitten's transparency
 	SetDrawingMode(B_OP_ALPHA);
+	SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_COMPOSITE);
 	
 	mMouseMoved = false;
 	mMouseOutside = true;

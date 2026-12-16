@@ -34,6 +34,7 @@
 //	Private Headers
 #include <Window.h>
 #include <Application.h>
+#include <InterfaceDefs.h>
 #include <MessageFilter.h>
 #include "VuKitten.h"
 
@@ -53,7 +54,13 @@ int main(void)
 {
 	BApplication app("application/x-vnd.Bastion-replicat");
 	BRect theRect(0,0,199,199);
-	BWindow* win = new BWindow(theRect,"Replicat",B_TITLED_WINDOW,0);
+	//	On a composited desktop, let the window itself be transparent too.
+	//	Without a compositor the flag has no effect, and the view falls back
+	//	to the window background.
+	uint32 windowFlags = 0;
+	if (is_composited_desktop())
+		windowFlags |= B_TRANSPARENT_WINDOW;
+	BWindow* win = new BWindow(theRect,"Replicat",B_TITLED_WINDOW,windowFlags);
 	win->AddChild(new VuKitten(theRect));
 	win->AddCommonFilter(new BMessageFilter(B_QUIT_REQUESTED,f_quit));
 	win->MoveTo(75,50);
